@@ -104,8 +104,8 @@ class DptTablet(LoggingMixIn, Operations):
     ):
         self.dpt_ip_address = dpt_ip_address
         self.dpt_serial_number = dpt_serial_number
-        self.dpt_key = os.path.expanduser(dpt_key)
-        self.dpt_client_id = os.path.expanduser(dpt_client_id)
+        self.dpt_key = os.path.expanduser(os.path.expandvars(dpt_key))
+        self.dpt_client_id = os.path.expanduser(os.path.expandvars(dpt_client_id))
         self.uid = uid
         self.gid = gid
         self.__authenticate__()

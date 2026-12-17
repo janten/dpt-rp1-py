@@ -174,7 +174,9 @@ dptrp1:
   key: ~/.config/dpt/privatekey.dat
 ```
 
-If you register with `dptrp1 register` command, the client-id shall be $HOME/.config/dpt/deviceid.dat, and key shall be $HOME/.config/dpt/privatekey.dat. Mount the Digital Paper to a directory with `dptmount --config ~/.config/dpt-rp1.conf /mnt/mountpoint`
+If you register using `dptrp1 register`, set `client-id` to `~/.config/dpt/deviceid.dat` and `key` to `~/.config/dpt/privatekey.dat`. In these YAML configuration values, `dptmount` expands a leading `~` as well as environment variables such as `$HOME` and `${HOME}` (if defined). Undefined variables are left unchanged.
+
+Mount the Digital Paper to a directory with `dptmount --config ~/.config/dpt-rp1.conf /mnt/mountpoint`.
 
 #### Finding the private key and client ID on Windows
 
